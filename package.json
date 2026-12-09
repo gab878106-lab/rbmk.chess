@@ -1,0 +1,48 @@
+{
+  "name": "pripyat-chess",
+  "version": "1.0.0",
+  "description": "Pripyat Chess — Échecs après l’alerte",
+  "main": "main.cjs",
+  "author": "Gabriel",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis --x64",
+    "build:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "fr.gabriel.pripyatchess",
+    "productName": "Pripyat Chess",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "index.html",
+      "renderer.js",
+      "main.cjs",
+      "preload.cjs",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Pripyat-Chess-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
